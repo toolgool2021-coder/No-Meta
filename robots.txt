@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nometa.duckdns.org/sitemap.xml
