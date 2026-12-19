@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#faf7ef" />
+    <meta name="theme-color" content="#080810" />
     <meta
       name="description"
       content="NOmetaPLS — короткое руководство о том, как задавать вопросы по существу и получать полезные ответы без лишних сообщений."
     />
 
     <title>NOmetaPLS — общение по делу</title>
-    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icon.svg?v=3" type="image/svg+xml" />
     <link
       rel="preload"
       as="font"
@@ -20,14 +20,16 @@
     />
     <script>
       try {
-        if (localStorage.getItem("nometa-theme") === "dark")
-          document.documentElement.dataset.theme = "dark";
+        if (localStorage.getItem("nometa-theme") === "light")
+          document.documentElement.dataset.theme = "light";
         if (localStorage.getItem("nometa-pause") === "true")
           document.documentElement.classList.add("paused");
       } catch {}
     </script>
-    <link rel="stylesheet" href="style.css?v=2" />
-    <script src="script.js?v=2" defer></script>
+    <link rel="preload" as="image" href="bubble.webp" />
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script src="script.js?v=3" defer></script>
+    <script src="scene.js" defer></script>
     <link rel="canonical" href="https://nometa.toolgool.site/" />
     <meta
       property="og:title"
@@ -42,7 +44,7 @@
     <meta property="og:locale" content="ru_RU" />
     <meta
       property="og:image"
-      content="https://nometa.toolgool.site/share.png"
+      content="https://nometa.toolgool.site/share.png?v=3"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -102,6 +104,19 @@
             </svg>
           </button>
           <button
+            type="button"
+            class="share"
+            id="share"
+            title="Скопировать ссылку на гайд"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 14.8l6-5.6M12.5 5.3l1.4-1.4a4.5 4.5 0 016.3 6.4l-3.7 3.6a4.5 4.5 0 01-5.8.4M11.5 18.7l-1.4 1.4a4.5 4.5 0 01-6.3-6.4l3.7-3.6a4.5 4.5 0 015.8-.4"
+              />
+            </svg>
+            <span aria-live="polite">Поделиться</span>
+          </button>
+          <button
             class="menu-toggle"
             id="menuToggle"
             type="button"
@@ -125,17 +140,34 @@
     </header>
 
     <main id="main">
+      <div class="cosmos" aria-hidden="true">
+        <div class="sky"></div>
+        <div class="dust"></div>
+        <i class="meteor"></i><i class="meteor"></i><i class="meteor"></i>
+      </div>
       <section class="hero shell" id="top">
         <div class="hero-copy reveal">
-          <div class="eyebrow"><i></i> Мини-гайд по общению</div>
-          <h1>Меньше лишнего.<br />Больше <em>смысла.</em></h1>
+          <div class="eyebrow">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C14 9 15 10 24 12 15 14 14 15 12 24 10 15 9 14 0 12 9 10 10 9 12 0Z"
+              />
+            </svg>
+            Мини-гайд по общению
+          </div>
+          <h1>
+            <span class="line">Меньше лишнего.</span>
+            <span class="line gradient">Больше смысла.</span>
+          </h1>
           <p>
             Как задать вопрос в чате и получить полезный ответ без долгой
             переписки.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#about"
-              >Читать гайд <span>↓</span></a
+              >Читать гайд
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v17m-7-7 7 7 7-7" /></svg></a
             ><a class="button" href="#examples"
               >Примеры
               <span
@@ -152,126 +184,103 @@
             ></a>
           </div>
         </div>
-        <svg
-          class="mascot"
-          viewBox="0 0 540 510"
-          aria-hidden="true"
-          fill="#fffaf0"
-          stroke="currentColor"
-          stroke-width="5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <ellipse fill="currentColor" cx="266" cy="473" rx="162" ry="8" />
-          <g class="stars" fill="currentColor" stroke-width="2">
-            <path
-              d="M95 57Q99 87 122 90Q99 93 95 123Q91 93 68 90Q91 87 95 57M461 316Q465 337 482 341Q465 344 461 365Q457 344 440 341Q457 337 461 316"
-            />
-          </g>
-          <g class="runner">
-            <path
-              d="M233 297Q225 360 134 379M298 291Q318 360 387 386M353 219Q435 279 451 165M150 211Q56 203 70 292"
-              fill="none"
-              stroke-width="23"
-            />
-            <g class="boot">
-              <path
-                d="M146 355L166 396L105 443Q75 466 52 442Q32 423 59 399L104 347Z"
+
+        <div class="universe" aria-hidden="true">
+          <div class="halo"></div>
+          <svg class="paths" viewBox="0 0 640 590" fill="none">
+            <defs>
+              <linearGradient id="ring" x1=".2" x2=".8" y1="0" y2="1">
+                <stop stop-color="#b7abff" stop-opacity=".09" />
+                <stop offset=".46" stop-color="#9279ff" stop-opacity=".64" />
+                <stop offset="1" stop-color="#89deff" stop-opacity=".16" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#ring)" stroke-width="1.1">
+              <ellipse
+                cx="320"
+                cy="295"
+                rx="312"
+                ry="143"
+                transform="rotate(-23 320 295)"
               />
-              <path
-                d="M45 424Q60 450 93 430L161 385M101 355L120 367M90 367L108 379M63 395Q91 393 102 424"
-                fill="none"
-                stroke-width="4"
+              <ellipse
+                cx="320"
+                cy="295"
+                rx="324"
+                ry="171"
+                transform="rotate(-23 320 295)"
               />
-            </g>
-            <g class="shoe">
-              <path
-                d="M354 373L396 352Q439 380 446 410Q457 448 420 453L337 451Q315 448 326 420Z"
-              />
-              <path
-                d="M324 433L444 434M391 430Q393 403 441 399M397 370L380 382M408 382L391 393"
-                stroke-width="4"
+              <ellipse
+                cx="320"
+                cy="295"
+                rx="300"
+                ry="150"
+                transform="rotate(33 320 295)"
               />
             </g>
-            <path
-              d="M137 272C57 157 153 49 272 53C409 57 441 204 365 284Q310 343 207 319L131 351Z"
-              fill="#ff602c"
-            />
-            <g class="eyes" fill="currentColor" stroke="none">
-              <ellipse cx="242" cy="165" rx="14" ry="34" />
-              <ellipse cx="311" cy="159" rx="14" ry="34" />
-            </g>
-            <path
-              d="M208 224Q276 304 344 208M198 232L216 214M334 201L353 215"
-              fill="none"
-              stroke-width="7"
-            />
-            <g class="wave">
-              <path
-                d="M425 161Q392 124 417 104L401 61C393 32 421 30 430 54L446 88L459 39C467 12 495 22 489 50L476 99Q508 98 501 126Q507 149 473 169Z"
+          </svg>
+          <div class="track"><i></i></div>
+          <div class="track reverse"><i></i></div>
+          <div class="stage">
+            <div class="layers">
+              <img
+                class="satellites"
+                src="satellites.webp"
+                width="1080"
+                height="996"
+                alt=""
               />
-              <path
-                d="M417 104Q436 88 458 102Q476 118 454 128L435 126Q450 136 444 149M476 99L463 105M501 126Q482 145 468 129"
-                fill="none"
-              />
-              <rect
-                x="416"
-                y="156"
-                width="64"
-                height="21"
-                rx="10"
-                transform="rotate(12 448 166)"
-              />
-            </g>
-            <path
-              d="M50 279C12 293 21 334 41 334Q51 350 70 339Q102 345 103 314Q117 289 83 275Z"
-            />
-            <path
-              d="M41 334L42 318M70 339L68 322M103 314Q80 322 80 300"
-              fill="none"
-            />
-            <rect
-              x="37"
-              y="262"
-              width="62"
-              height="21"
-              rx="10"
-              transform="rotate(-9 68 273)"
-            />
-          </g>
-          <path
-            class="speed"
-            d="M48 158L97 149M17 185L79 176M495 78L520 66M507 99L531 98"
-            stroke-width="4"
-          />
-        </svg>
+              <div class="smiley">
+                <img
+                  src="bubble.webp"
+                  width="1080"
+                  height="996"
+                  fetchpriority="high"
+                  alt=""
+                />
+                <img
+                  class="wink"
+                  src="wink.webp"
+                  width="1080"
+                  height="996"
+                  alt=""
+                />
+              </div>
+              <div class="reply">
+                <img src="typing.webp" width="1080" height="996" alt="" />
+                <div class="typing"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <canvas id="orbit" width="640" height="590"></canvas>
+          </div>
+        </div>
       </section>
       <div class="ticker" aria-hidden="true">
         <div>
           <span
-            >Кратко <b>✱</b> По существу <b>✱</b> Уважительно <b>✱</b> Понятно
-            <b>✱</b> </span
+            >Кратко <i></i> По существу <i></i> Уважительно <i></i> Понятно
+            <i></i></span
           ><span
-            >Кратко <b>✱</b> По существу <b>✱</b> Уважительно <b>✱</b> Понятно
-            <b>✱</b> </span
+            >Кратко <i></i> По существу <i></i> Уважительно <i></i> Понятно
+            <i></i></span
           ><span
-            >Кратко <b>✱</b> По существу <b>✱</b> Уважительно <b>✱</b> Понятно
-            <b>✱</b> </span
+            >Кратко <i></i> По существу <i></i> Уважительно <i></i> Понятно
+            <i></i></span
           ><span
-            >Кратко <b>✱</b> По существу <b>✱</b> Уважительно <b>✱</b> Понятно
-            <b>✱</b> </span
+            >Кратко <i></i> По существу <i></i> Уважительно <i></i> Понятно
+            <i></i></span
           ><span
-            >Кратко <b>✱</b> По существу <b>✱</b> Уважительно <b>✱</b> Понятно
-            <b>✱</b> </span
+            >Кратко <i></i> По существу <i></i> Уважительно <i></i> Понятно
+            <i></i></span
           ><span
-            >Кратко <b>✱</b> По существу <b>✱</b> Уважительно <b>✱</b> Понятно
-            <b>✱</b>
-          </span>
+            >Кратко <i></i> По существу <i></i> Уважительно <i></i> Понятно
+            <i></i
+          ></span>
         </div>
       </div>
       <section class="content-section shell" id="about">
         <div class="section-heading reveal">
-          <div class="kicker"><span class="kicker-number">01</span> / Суть</div>
+          <div class="kicker"><span class="kicker-number">01</span> Суть</div>
           <h2>Что такое <span class="text-gradient">мета-вопрос?</span></h2>
           <p>
             «Можно спросить?» — это вопрос о вопросе. Собеседник пока не знает,
@@ -308,7 +317,7 @@
       <section class="content-section shell" id="examples">
         <div class="section-heading reveal">
           <div class="kicker">
-            <span class="kicker-number">02</span> / НА ПРАКТИКЕ
+            <span class="kicker-number">02</span> На практике
           </div>
           <h2>Одна мысль. <span class="text-gradient">Два подхода.</span></h2>
           <p>Выбери ситуацию и сравни два способа начать разговор.</p>
@@ -375,7 +384,7 @@
       <section class="content-section shell" id="principles">
         <div class="section-heading reveal">
           <div class="kicker">
-            <span class="kicker-number">03</span> / ПОЛЕЗНЫЕ ПРИВЫЧКИ
+            <span class="kicker-number">03</span> Полезные привычки
           </div>
           <h2>Принципы <span class="text-gradient">ясного диалога.</span></h2>
           <p>
@@ -460,9 +469,7 @@
 
       <section class="content-section shell" id="faq">
         <div class="section-heading reveal">
-          <div class="kicker">
-            <span class="kicker-number">04</span> / НЮАНСЫ
-          </div>
+          <div class="kicker"><span class="kicker-number">04</span> Нюансы</div>
           <h2>А если <span class="text-gradient">не всё так просто?</span></h2>
           <p>
             Это рекомендация, а не запрет на обычное человеческое общение.
@@ -530,7 +537,10 @@
       </section>
 
       <section class="bottom-cta shell reveal">
-        <span class="small-pill">ГЛАВНАЯ МЫСЛЬ</span>
+        <div class="finale" aria-hidden="true">
+          <i></i><i></i><i></i
+          ><img src="icon.svg?v=3" width="86" height="86" alt="" />
+        </div>
         <h2>Пиши так, чтобы тебя <span>поняли с первого раза.</span></h2>
         <p>Отправь этот гайд тому, кому он пригодится.</p>
         <button class="button primary" id="copyLink" aria-live="polite">

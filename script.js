@@ -30,14 +30,27 @@ function persist(key, value) {
   }
 }
 syncPreferences();
-themeToggle.addEventListener("click", () => {
+function switchTheme() {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   syncPreferences();
   persist("nometa-theme", root.dataset.theme);
+}
+themeToggle.addEventListener("click", (event) => {
+  if (quiet() || !document.startViewTransition) return switchTheme();
+  const box = themeToggle.getBoundingClientRect();
+  const x = event.detail ? event.clientX : box.left + box.width / 2;
+  const y = event.detail ? event.clientY : box.top + box.height / 2;
+  root.style.setProperty("--reveal-from", x + "px " + y + "px");
+  document.startViewTransition(switchTheme);
 });
 motionToggle.addEventListener("click", () => {
   const paused = root.classList.toggle("paused");
   syncPreferences();
+  if (paused) {
+    document.querySelectorAll(".burst").forEach((el) => el.remove());
+    for (const el of [before, after])
+      el.getAnimations().forEach((a) => a.cancel());
+  }
   persist("nometa-pause", String(paused));
 });
 
@@ -162,23 +175,27 @@ panels.addEventListener(
 
 function addCopy(id, getText) {
   const button = document.getElementById(id);
-  const label = button.textContent.trim();
+  const output = button.querySelector("span") || button;
+  const label = output.textContent.trim();
   let reset;
   button.addEventListener("click", async () => {
     const text = getText();
     clearTimeout(reset);
     try {
       await navigator.clipboard.writeText(text);
-      button.textContent = "Скопировано!";
+      output.textContent = "Скопировано!";
+      const r = button.getBoundingClientRect();
+      sparkle(r.left + r.width / 2, r.top + r.height / 2, 94);
     } catch {
       // Give users a manual copy option when the browser blocks the clipboard.
       window.prompt("Скопируй текст", text);
     }
-    reset = setTimeout(() => (button.textContent = label), 2200);
+    reset = setTimeout(() => (output.textContent = label), 2200);
   });
 }
 addCopy("copyCurrent", () => after.innerText);
 addCopy("copyExample", () => document.querySelector("#formulaText").innerText);
+addCopy("share", () => document.querySelector('link[rel="canonical"]').href);
 addCopy("copyLink", () => document.querySelector('link[rel="canonical"]').href);
 document.querySelector("#year").textContent = new Date().getFullYear();
 
@@ -214,11 +231,72 @@ if ("IntersectionObserver" in window) {
     sectionObserver.observe(document.querySelector(a.hash)),
   );
 }
-const mascot = document.querySelector(".mascot");
-mascot.addEventListener("pointermove", (event) => {
-  if (quiet() || event.pointerType !== "mouse") return;
-  const rect = mascot.getBoundingClientRect();
-  const tilt = (event.clientX - rect.left) / rect.width - 0.5;
-  mascot.style.transform = "rotate(" + tilt * 10 + "deg) scale(1.04)";
-});
-mascot.addEventListener("pointerleave", () => (mascot.style.transform = ""));
+
+// Stars use a stable seed so the sky does not jump on reload or theme changes.
+const stars = document.createDocumentFragment();
+let seed = 28;
+function random() {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+}
+for (let i = 0; i < 155; i++) {
+  const dot = document.createElement("i");
+  const size = i < 10 ? 2.4 : random() * 1.65 + 0.5;
+  const x = random() * 100,
+    y = random() * 100;
+  if (i < 10) dot.className = "flare";
+  dot.style.cssText =
+    "left:" +
+    x +
+    "%;top:" +
+    y +
+    "%;width:" +
+    size +
+    "px;height:" +
+    size +
+    "px;opacity:" +
+    (random() * 0.55 + 0.1) +
+    ";animation-delay:" +
+    -random() * 8 +
+    "s";
+  stars.append(dot);
+}
+document.querySelector(".dust").append(stars);
+document
+  .querySelectorAll(".principle-card,.comparison-panel,.chat")
+  .forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      if (quiet() || event.pointerType !== "mouse") return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width,
+        y = (event.clientY - rect.top) / rect.height;
+      card.style.setProperty("--x", x * 100 + "%");
+      card.style.setProperty("--y", y * 100 + "%");
+      card.style.setProperty("--rx", (0.5 - y) * 5 + "deg");
+      card.style.setProperty("--ry", (x - 0.5) * 5 + "deg");
+    });
+  });
+
+// A short burst is tied to a successful action, never to ordinary pointer movement.
+function sparkle(x, y, radius) {
+  if (quiet()) return;
+  const burst = document.createElement("div");
+  burst.className = "burst";
+  burst.setAttribute("aria-hidden", "true");
+  burst.style.left = x + "px";
+  burst.style.top = y + "px";
+  for (let i = 0; i < 14; i++) {
+    const star = document.createElement("i");
+    const angle = (i * 2 * Math.PI) / 14 + Math.random() * 0.26;
+    const distance = radius * (0.48 + Math.random() * 0.52);
+    star.style.setProperty("--tx", Math.cos(angle) * distance + "px");
+    star.style.setProperty("--ty", Math.sin(angle) * distance + "px");
+    star.style.animationDelay = Math.random() * 95 + "ms";
+    burst.append(star);
+  }
+  document.body.append(burst);
+  setTimeout(() => burst.remove(), 1000);
+}
+document
+  .querySelector(".stage")
+  .addEventListener("click", (e) => sparkle(e.clientX, e.clientY, 138));
