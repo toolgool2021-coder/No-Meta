@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nometa.duckdns.org/sitemap.xml
+Sitemap: https://nometa.toolgool.site/sitemap.xml
